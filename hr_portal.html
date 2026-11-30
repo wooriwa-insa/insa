@@ -3,98 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리와인사 통합 HR 안내 포털</title>
+  <title>우리와인사 통합 HR 안내 길잡이</title>
 </head>
-<body style="margin:0; padding:0; width:100vw; height:100vh; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; background:#f8fafc; display:flex; flex-direction:column;">
+<body style="margin:0; padding:0; width:100vw; min-height:100vh; font-family:-apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background:#f4f7fb; color:#1e293b; display:flex; flex-direction:column;">
 
-  <!-- 상단 풀와이드 네비게이션 바 -->
-  <header style="width:100%; background:#ffffff; border-bottom:1px solid #e2e8f0; box-shadow:0 1px 3px rgba(0,0,0,0.06); z-index:50; flex-shrink:0;">
-    <div style="max-width:1280px; margin:0 auto; padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-      
-      <!-- 좌측 타이틀 -->
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div style="width:36px; height:36px; border-radius:10px; background:#4f46e5; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px;">
+  <!-- 1. 상단 브랜드 헤더 (취업비자 길잡이 스타일 네이비 바) -->
+  <header style="width:100%; background:#0f294a; color:#ffffff; flex-shrink:0;">
+    <div style="max-width:1140px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <div onclick="showHome()" style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+        <div style="width:38px; height:38px; border-radius:10px; background:#2563eb; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 2px 6px rgba(0,0,0,0.2);">
           HR
         </div>
         <div>
-          <div style="font-weight:700; color:#0f172a; font-size:16px; line-height:1.2;">
-            우리와인사 통합 안내 포털
+          <div style="font-weight:700; font-size:18px; letter-spacing:-0.02em; line-height:1.2;">
+            우리와인사(HR) 안내 길잡이
           </div>
-          <div style="font-size:12px; color:#64748b; margin-top:2px;">
-            신규입사자 온보딩 및 임신·출산·육아기 노동법 가이드
+          <div style="font-size:12px; color:#93c5fd; margin-top:2px;">
+            우리와 임직원 통합 인사·복지 포털 · 2026 기준
           </div>
         </div>
       </div>
 
-      <!-- 우측 탭 버튼 영역 -->
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <nav style="display:flex; align-items:center; gap:6px; background:#f1f5f9; padding:5px; border-radius:12px;">
-          <button
-            id="btn-onboarding"
-            type="button"
-            onclick="openPage('https://wooriwa-insa.github.io/insa/index.html', 'btn-onboarding')"
-            style="padding:8px 16px; border-radius:8px; border:none; font-size:14px; font-weight:700; background:#ffffff; color:#4f46e5; box-shadow:0 1px 2px rgba(0,0,0,0.08); cursor:pointer;"
-          >
-            🎉 신규입사자 온보딩
-          </button>
-          <button
-            id="btn-parents"
-            type="button"
-            onclick="openPage('https://wooriwa-insa.github.io/insa/code_artifact.html', 'btn-parents')"
-            style="padding:8px 16px; border-radius:8px; border:none; font-size:14px; font-weight:600; background:transparent; color:#475569; cursor:pointer;"
-          >
-            👶 임신·출산·육아기 노동법
-          </button>
-        </nav>
-
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:12px; background:rgba(255,255,255,0.12); color:#e2e8f0; padding:5px 12px; border-radius:999px;">
+          2026. 최신 규정 반영
+        </span>
         <a
           id="newTabLink"
-          href="https://wooriwa-insa.github.io/insa/index.html"
+          href="https://wooriwa-insa.github.io/insa/hr_portal.html"
           target="_blank"
           rel="noopener noreferrer"
-          style="padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:13px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"
+          style="font-size:12px; background:#1e40af; color:#ffffff; border:1px solid #3b82f6; padding:6px 12px; border-radius:8px; text-decoration:none; font-weight:600;"
         >
           새 창 열기 ↗
         </a>
       </div>
-
     </div>
   </header>
 
-  <!-- 메인 콘텐츠 영역 (남은 화면 100% 전체 확장) -->
-  <main style="flex:1; width:100%; height:100%; position:relative; overflow:hidden; background:#ffffff;">
-    <iframe
-      id="mainFrame"
-      src="https://wooriwa-insa.github.io/insa/index.html"
-      title="우리와인사 통합 안내 페이지"
-      style="width:100%; height:100%; border:none; display:block;"
-    ></iframe>
+  <!-- 2. 상단 가로 탭 네비게이션 바 (홈 / 각 안내 페이지 전환) -->
+  <nav style="width:100%; background:#ffffff; border-bottom:1px solid #e2e8f0; box-shadow:0 1px 2px rgba(0,0,0,0.03); flex-shrink:0; overflow-x:auto;">
+    <div style="max-width:1140px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:6px; white-space:nowrap;">
+      <button
+        id="tab-home"
+        type="button"
+        onclick="showHome()"
+        style="padding:14px 18px; border:none; border-bottom:3px solid #0f294a; background:transparent; color:#0f294a; font-size:14px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;"
+      >
+        🏠 홈
+      </button>
+      <button
+        id="tab-onboarding"
+        type="button"
+        onclick="openSubPage('https://wooriwa-insa.github.io/insa/index.html', 'tab-onboarding')"
+        style="padding:14px 18px; border:none; border-bottom:3px solid transparent; background:transparent; color:#64748b; font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;"
+      >
+        🎉 신규입사자 온보딩
+      </button>
+      <button
+        id="tab-parents"
+        type="button"
+        onclick="openSubPage('https://wooriwa-insa.github.io/insa/code_artifact.html', 'tab-parents')"
+        style="padding:14px 18px; border:none; border-bottom:3px solid transparent; background:transparent; color:#64748b; font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;"
+      >
+        👶 임신·출산·육아기 노동법
+      </button>
+    </div>
+  </nav>
+
+  <!-- 3-A. [홈] 메인 화면 중앙 대시보드 & 카드형 탭 버튼 -->
+  <main id="homeView" style="flex:1; width:100%; max-width:1140px; margin:0 auto; padding:28px 20px 48px; box-sizing:border-box;">
+    
+    <!-- 상단 웰컴 배너 카드 (취업비자 메인 상단 배너 스타일) -->
+    <section style="background:linear-gradient(135deg, #eff6ff 0%, #fefce8 100%); border:1px solid #dbeafe; border-radius:16px; padding:28px 32px; margin-bottom:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; box-shadow:0 2px 8px rgba(15,41,74,0.04);">
+      <div style="flex:1; min-width:260px;">
+        <div style="font-size:13px; font-weight:700; color:#1d4ed8; margin-bottom:6px;">
+          안녕하세요! 👋 우리와 임직원 여러분
+        </div>
+        <h1 style="margin:0 0 10px 0; font-size:24px; font-weight:800; color:#0f172a; letter-spacing:-0.02em; line-height:1.3;">
+          인사·복지 규정, 어디서부터 확인할지 막막하신가요?
+        </h1>
+        <p style="margin:0 0 20px 0; font-size:14px; color:#475569; line-height:1.6;">
+          필요한 주제만 선택하면 입사 첫날 온보딩 가이드부터 임신·출산·육아기 노동법 지원제도까지 한눈에 알기 쉽게 안내해 드립니다.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button
+            type="button"
+            onclick="openSubPage('https://wooriwa-insa.github.io/insa/index.html', 'tab-onboarding')"
+            style="padding:11px 20px; border-radius:10px; border:none; background:#0f294a; color:#ffffff; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 2px 4px rgba(15,41,74,0.2);"
+          >
+            🎉 신규입사자 가이드 바로가기
+          </button>
+          <button
+            type="button"
+            onclick="openSubPage('https://wooriwa-insa.github.io/insa/code_artifact.html', 'tab-parents')"
+            style="padding:11px 20px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#1e293b; font-size:14px; font-weight:700; cursor:pointer;"
+          >
+            👶 육아기 노동법 검색하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 우측 안내 일러스트 아이콘 박스 -->
+      <div style="width:110px; height:110px; border-radius:24px; background:#ffffff; border:1px solid #e2e8f0; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.05); flex-shrink:0;">
+        <span style="font-size:44px; line-height:1;">📘</span>
+        <span style="font-size:11px; font-weight:700; color:#2563eb; margin-top:8px;">HR GUIDE</span>
+      </div>
+    </section>
+
+    <!-- 중앙 카드형 메뉴 섹션 ("무엇을 도와드릴까요?") -->
+    <section style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:26px 28px; box-shadow:0 2px 10px rgba(15,23,42,0.03);">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px;">
+        <span style="width:4px; height:18px; border-radius:2px; background:#0f294a; display:inline-block;"></span>
+        <h2 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;">
+          무엇을 도와드릴까요?
+        </h2>
+      </div>
+
+      <!-- 반응형 2~4열 카드 그리드 -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+        
+        <!-- 카드 1: 신규입사자 온보딩 -->
+        <div
+          onclick="openSubPage('https://wooriwa-insa.github.io/insa/index.html', 'tab-onboarding')"
+          style="border:1px solid #e2e8f0; border-radius:14px; padding:20px; background:#ffffff; cursor:pointer; transition:all 0.15s ease; box-shadow:0 1px 3px rgba(0,0,0,0.03);"
+          onmouseover="this.style.borderColor='#2563eb'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(37,99,235,0.1)';"
+          onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)'; this.style.boxShadow='0 1px 3px rgba(0,0,0,0.03)';"
+        >
+          <div style="width:44px; height:44px; border-radius:12px; background:#2563eb; color:#ffffff; font-size:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+            🎉
+          </div>
+          <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:6px;">
+            신규입사자 온보딩 가이드
+          </div>
+          <div style="font-size:13px; color:#64748b; line-height:1.5;">
+            첫 출근 안내, 사원증·장비 지급, 연차·유연근무, 사내 생활 FAQ 10선
+          </div>
+        </div>
+
+        <!-- 카드 2: 임신·출산·육아기 노동법 -->
+        <div
+          onclick="openSubPage('https://wooriwa-insa.github.io/insa/code_artifact.html', 'tab-parents')"
+          style="border:1px solid #e2e8f0; border-radius:14px; padding:20px; background:#ffffff; cursor:pointer; transition:all 0.15s ease; box-shadow:0 1px 3px rgba(0,0,0,0.03);"
+          onmouseover="this.style.borderColor='#10b981'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(16,185,129,0.1)';"
+          onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)'; this.style.boxShadow='0 1px 3px rgba(0,0,0,0.03)';"
+        >
+          <div style="width:44px; height:44px; border-radius:12px; background:#10b981; color:#ffffff; font-size:22px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+            👶
+          </div>
+          <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:6px;">
+            임신·출산·육아기 노동법
+          </div>
+          <div style="font-size:13px; color:#64748b; line-height:1.5;">
+            출산전후휴가, 배우자 출산휴가, 육아휴직·단축근무 기간 및 급여 검색
+          </div>
+        </div>
+
+        <!-- 카드 3: 복리후생 안내 (추후 연결 예정 카드) -->
+        <div
+          onclick="showComingSoon('복리후생 안내 페이지')"
+          style="border:1px solid #e2e8f0; border-radius:14px; padding:20px; background:#f8fafc; cursor:pointer; transition:all 0.15s ease;"
+          onmouseover="this.style.borderColor='#f59e0b'; this.style.transform='translateY(-2px)';"
+          onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)';"
+        >
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <div style="width:44px; height:44px; border-radius:12px; background:#f59e0b; color:#ffffff; font-size:22px; display:flex; align-items:center; justify-content:center;">
+              🎁
+            </div>
+            <span style="font-size:11px; font-weight:700; color:#b45309; background:#fef3c7; padding:3px 8px; border-radius:6px;">
+              준비중
+            </span>
+          </div>
+          <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:6px;">
+            우리와 복리후생 제도
+          </div>
+          <div style="font-size:13px; color:#64748b; line-height:1.5;">
+            경조사 지원, 건강검진, 명절 상여 및 임직원 복지 혜택 안내
+          </div>
+        </div>
+
+        <!-- 카드 4: 취업규칙 안내 (추후 연결 예정 카드) -->
+        <div
+          onclick="showComingSoon('취업규칙 안내 페이지')"
+          style="border:1px solid #e2e8f0; border-radius:14px; padding:20px; background:#f8fafc; cursor:pointer; transition:all 0.15s ease;"
+          onmouseover="this.style.borderColor='#8b5cf6'; this.style.transform='translateY(-2px)';"
+          onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='translateY(0)';"
+        >
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <div style="width:44px; height:44px; border-radius:12px; background:#8b5cf6; color:#ffffff; font-size:22px; display:flex; align-items:center; justify-content:center;">
+              📑
+            </div>
+            <span style="font-size:11px; font-weight:700; color:#6d28d9; background:#ede9fe; padding:3px 8px; border-radius:6px;">
+              준비중
+            </span>
+          </div>
+          <div style="font-size:16px; font-weight:700; color:#0f172a; margin-bottom:6px;">
+            사내 취업규칙 열람
+          </div>
+          <div style="font-size:13px; color:#64748b; line-height:1.5;">
+            복무, 인사, 휴가, 포상 및 징계 등 사내 기본 규정 요약
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin:20px 0 0 0; font-size:12px; color:#64748b;">
+        ※ 각 카드를 클릭하면 해당 안내 페이지로 바로 이동하며, 상단 <strong>[🏠 홈]</strong> 탭을 누르면 언제든 첫 화면으로 돌아올 수 있습니다.
+      </p>
+    </section>
   </main>
 
+  <!-- 3-B. 하위 페이지가 100% 전체 화면으로 열리는 iframe 영역 -->
+  <section id="subPageView" style="display:none; flex:1; width:100%; height:calc(100vh - 115px); background:#ffffff;">
+    <iframe
+      id="mainFrame"
+      src=""
+      title="우리와인사 상세 안내 페이지"
+      style="width:100%; height:100%; border:none; display:block;"
+    ></iframe>
+  </section>
+
+  <!-- 알림 메시지 박스 (alert 대체) -->
+  <div id="toastBox" style="display:none; position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#0f172a; color:#ffffff; padding:12px 20px; border-radius:12px; font-size:13px; font-weight:600; box-shadow:0 8px 20px rgba(0,0,0,0.2); z-index:999;">
+    안내 메시지
+  </div>
+
   <script>
-    function openPage(url, activeBtnId) {
-      var frame = document.getElementById('mainFrame');
-      var link = document.getElementById('newTabLink');
-      var btn1 = document.getElementById('btn-onboarding');
-      var btn2 = document.getElementById('btn-parents');
-
-      frame.src = url;
-      link.href = url;
-
-      // 버튼 스타일 초기화
-      [btn1, btn2].forEach(function(btn) {
-        btn.style.background = 'transparent';
-        btn.style.color = '#475569';
-        btn.style.fontWeight = '600';
-        btn.style.boxShadow = 'none';
+    function setActiveTab(tabId) {
+      var tabs = ['tab-home', 'tab-onboarding', 'tab-parents'];
+      tabs.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.style.borderBottom = '3px solid transparent';
+          el.style.color = '#64748b';
+          el.style.fontWeight = '600';
+        }
       });
 
-      // 선택된 탭 강조
-      var activeBtn = document.getElementById(activeBtnId);
-      activeBtn.style.background = '#ffffff';
-      activeBtn.style.color = '#4f46e5';
-      activeBtn.style.fontWeight = '700';
-      activeBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.08)';
+      var activeEl = document.getElementById(tabId);
+      if (activeEl) {
+        activeEl.style.borderBottom = '3px solid #0f294a';
+        activeEl.style.color = '#0f294a';
+        activeEl.style.fontWeight = '700';
+      }
+    }
+
+    function showHome() {
+      document.getElementById('homeView').style.display = 'block';
+      document.getElementById('subPageView').style.display = 'none';
+      document.getElementById('newTabLink').href = 'https://wooriwa-insa.github.io/insa/hr_portal.html';
+      setActiveTab('tab-home');
+    }
+
+    function openSubPage(url, tabId) {
+      var frame = document.getElementById('mainFrame');
+      if (frame.src !== url) {
+        frame.src = url;
+      }
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('subPageView').style.display = 'block';
+      document.getElementById('newTabLink').href = url;
+      setActiveTab(tabId);
+    }
+
+    var toastTimer;
+    function showComingSoon(title) {
+      var box = document.getElementById('toastBox');
+      box.textContent = '📌 [' + title + ']는 현재 준비 중입니다. 상단 탭의 온보딩 및 육아기 노동법 가이드를 먼저 이용해 주세요!';
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        box.style.display = 'none';
+      }, 3200);
     }
   </script>
 </body>
