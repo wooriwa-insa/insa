@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>임신·출산·육아기 노동법 활용서 (2026. 2. 제13판) Q&A 및 서식 안내 검색</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --primary: #1b437c;
+      --primary-dark: #122d54;
+      --accent: #2b7a78;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e2e8f0;
+      --badge-bg: #e6eef8;
+      --badge-text: #1b437c;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, #1b437c 0%, #2b6cb0 100%);
+      color: #ffffff;
+      padding: 28px 28px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .app-header .edition {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .app-header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .app-header p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 13px 16px;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 67, 124, 0.12);
+    }
+
+    .btn-clear {
+      padding: 0 16px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-clear:hover {
+      background: #dbe3ee;
+    }
+
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #d5dde7;
+      background: var(--surface);
+      color: #374151;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .page-tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .card-body {
+      font-size: 0.94rem;
+      color: #374151;
+    }
+
+    .card-body ul {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .card-body li {
+      margin-bottom: 5px;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #111827;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer.app-footer {
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 20px 18px;
+      }
+      .app-header h1 {
+        font-size: 1.28rem;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="edition">2026. 2. 제13판 · 서울특별시 서남권·동부권직장맘지원센터</div>
+      <h1>임신·출산·육아기 노동법 활용서 (Q&A·서식) 검색</h1>
+      <p>임신기 근로자 보호, 출산전후·유산사산·배우자 출산휴가, 육아휴직·근로시간 단축, 4대보험·연차·퇴직금·실업급여 및 서식 안내를 검색해 보세요.</p>
+    </header>
+
+    <section class="controls-card" aria-label="검색 및 분류 필터">
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="예: Q1, 난임치료휴가, 4대보험, 연차, 퇴직금, 실업급여, 10시 출근제, 서식..."
+          autocomplete="off"
+        />
+        <button id="clearBtn" type="button" class="btn-clear">초기화</button>
+      </div>
+
+      <div id="categoryBar" class="category-bar" role="tablist" aria-label="주제별 분류"></div>
+
+      <div class="meta-bar">
+        <span id="resultCount">총 0개 항목</span>
+        <span>임신·출산·육아기 노동법 활용서(2026. 2. 제13판, PDF 76쪽) 기반 정리</span>
+      </div>
+    </section>
+
+    <main id="resultsContainer" class="results-grid" aria-live="polite"></main>
+
+    <footer class="app-footer">
+      <p>
+        <strong>안내:</strong> 본 페이지는 제공된 「임신·출산·육아기 노동법 활용서(2026. 2. 제13판, 발행처: (사)한국여성변호사회, 글쓴이: 서울특별시 서남권직장맘지원센터, ISBN 979-11-997520-1-6)」의 목차, Q&A, 서식 작성법 및 부록 내용을 바탕으로 검색·열람 편의를 위해 구성된 정적 웹페이지입니다. 세부 제도 적용 및 최신 법령·고시 변경 여부는 고용노동부, 고용24 또는 직장맘지원센터 상담을 통해 확인하시기 바랍니다.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const HANDBOOK_QA_DATA = [
+      {
+        id: "q1-q3",
+        category: "임신기 근로자 보호",
+        page: "p.7",
+        title: "Q1~Q3. 난임치료휴가 기간·급여, 사용 시점 및 비밀유지",
+        keywords: ["Q1", "Q2", "Q3", "난임치료휴가", "6일", "2일", "유급", "180일", "난임검사", "배란유도", "비밀유지", "2025.8.29"],
+        summary: "남녀 근로자 모두 연간 6일 이내(최초 2일 유급) 난임치료휴가를 사용할 수 있으며, 청구 과정에서 알게 된 질환·치료 내용 누설은 금지됩니다.",
+        bullets: [
+          "Q1 기간·급여: 연간 6일 이내(1일 단위 분할 가능, 최초 2일 유급). 우선지원대상기업 재직 및 휴가 종료일 이전 고용보험 피보험단위기간 180일 이상 시 고용보험 휴가급여 지원(통상임금 차액은 사업주 지급, 휴가 종료 후 고용센터 신청). 불리한 처우 금지.",
+          "Q2 사용 시점: 인공수정·체외수정 시술 당일 및 시술 직후 휴식기·안정기뿐 아니라, 2025. 8. 29부터 시술 전 필수 난임검사·배란유도 병원 방문 시에도 사용 가능.",
+          "Q3 비밀유지: 사업주는 청구 과정에서 알게 된 질환·치료 내용 등 정보를 근로자 의사에 반하여 누설할 수 없음."
+        ]
+      },
+      {
+        id: "q4-q6",
+        category: "임신기 근로자 보호",
+        page: "p.8",
+        title: "Q4~Q6. 임신기 근로시간 단축 대상·휴게시간 및 출·퇴근시간 변경",
+        keywords: ["Q4", "Q5", "Q6", "임신기 근로시간 단축", "12주", "32주", "고위험 임신부", "휴게시간", "출퇴근시간 변경", "3일 전", "야간근로"],
+        summary: "임신 12주 이내 또는 32주 이후 근로자는 임금 삭감 없이 1일 2시간 단축이 가능하며, 1일 소정근로시간 유지 범위 내 출·퇴근시간 변경 요청도 가능합니다.",
+        bullets: [
+          "Q4 임신기 근로시간 단축: 임신 12주 이내 또는 32주 이후(고위험 임신부는 임신 전 기간) 임금 삭감 없이 1일 2시간 단축 가능(초기·후기 각각 사용 가능, 횟수 제한 없음). 1일 8시간 미만 근로자도 2시간 단축 또는 최종 6시간 조정 적용. 시작일 3일 전까지 신청.",
+          "Q5 휴게시간: 1일 근로시간 4시간 시 30분 이상, 8시간 시 1시간 이상 부여 원칙. 1일 6시간 단축 시 휴게시간 1시간 유지 또는 노사 협의로 30분 단축 정할 수 있음.",
+          "Q6 출·퇴근시간 변경: 1일 소정근로시간을 유지하며 업무 시작·종료 시각 변경 요청 가능. 사업 운영 중대 지장 또는 임신부 안전·건강 관계법령 위반(예: 밤 10시~새벽 6시 야간근로)을 사업주가 입증하는 경우만 예외 거부 가능."
+        ]
+      },
+      {
+        id: "q7-q9",
+        category: "임신기 근로자 보호",
+        page: "p.9",
+        title: "Q7~Q9. 쉬운 근로 전환 및 근무시간 중 태아검진 주기",
+        keywords: ["Q7", "Q8", "Q9", "쉬운 근로", "업무전환", "태아검진", "임신부 정기건강진단", "28주", "29주", "36주", "37주", "연차"],
+        summary: "근로자는 임신 중 수행하기 힘든 직무의 쉬운 근로 전환을 요구할 수 있고, 태아검진은 연차 차감 없이 임신주수 기준 주기로 유급 허용됩니다.",
+        bullets: [
+          "Q7 쉬운 근로: 근로자가 청구한 합리적 범위의 쉬운 직무로 전환 또는 업무량 조정 요구 가능.",
+          "Q8 태아검진 시간: 연차휴가를 쓰지 않고 근무시간 중 청구 가능하며 임금 삭감 금지. 이동시간·대기시간·진료시간 포함.",
+          "Q9 검진 횟수 기준: 임신주수 기준. 임신 28주까지 4주마다 1회, 29~36주 2주마다 1회, 37주 이후 1주마다 최소 1회 부여."
+        ]
+      },
+      {
+        id: "forms-pregnancy",
+        category: "관련서식 안내",
+        page: "p.10~14",
+        title: "임신기 보호 관련 신청서 작성 포인트 (난임·쉬운근로·단축·검진·시각변경)",
+        keywords: ["난임치료휴가 신청서", "쉬운 근로 전환 신청서", "임신기 근로시간 단축 신청서", "임산부 정기건강진단 신청서", "임신기 업무시각 변경 신청서", "3일 전", "11주 이내", "10일"],
+        summary: "안내서 p.10~14에 수록된 임신기 신청서 5종의 핵심 작성 기준입니다.",
+        bullets: [
+          "난임치료휴가 신청서(p.10): 연간 6일 이내 분할 가능('연간'은 입사일 기산), 신청기한 제한 없음(당일 신청 가능), 진단서 첨부.",
+          "쉬운 근로 전환 신청서(p.11): 임신 기간 내내 횟수 제한 없이 신청 가능, 현재 업무와 전환 희망 업무·업무량 조정 내용 기재.",
+          "임신기 근로시간 단축 신청서(p.12): 현재 임신기간(12주 이내·32주 이후 또는 고위험 임신부), 개시·종료 예정일, 근무 개시·종료 시각 기재, 시작일 3일 전까지 제출.",
+          "임산부 정기건강진단 신청서(p.13): 검진일 당일 임신기간(주수)과 이동·대기·진료가 포함된 사용일시 기재.",
+          "임신기 업무시각 변경 신청서(p.14): 변경예정일 3일 전까지 제출, 사용기간 및 희망 출·퇴근 시각 기재."
+        ]
+      },
+      {
+        id: "q10-q14",
+        category: "출산전후·유산사산휴가",
+        page: "p.15~17",
+        title: "Q10~Q14. 유산·사산휴가 승인/시작일 및 출산전후휴가 개시·미숙아·휴일출산",
+        keywords: ["Q10", "Q11", "Q12", "Q13", "Q14", "유산·사산휴가", "출산전후휴가", "90일", "100일", "120일", "미숙아", "다태아", "휴일 출산", "수술일"],
+        summary: "출산전후휴가는 승인 여부와 무관하게 신청일(또는 출산일)에 개시되며, 유산·사산휴가는 유산·사산일 또는 수술·시술일 기준으로 시작됩니다.",
+        bullets: [
+          "Q10 유산·사산휴가 거부 여부: 요건 충족 시 사업주 승낙 의무(묵시적 승인 가능). 명시적 거부 시 자동 개시는 아니나 정당한 이유 없는 미부여 시 처벌(2년 이하 징역 또는 2천만원 이하 벌금) 및 노동청 진정 대상.",
+          "Q11 출산전후휴가 개시: 임신 인지 시 당연히 발생하는 권리로 사업주 승인 여부와 관계없이 신청 일자에 적법 개시.",
+          "Q12 유산·사산휴가 시작일: 태아 사망 시기와 수술·시술 시기가 다르면 수술·시술일 기준 부여. 늦게 신청할수록 사용 가능 일수가 줄어듦.",
+          "Q13 미숙아 추가 휴가: 출생 후 24시간 이내 신생아 중환자실 입원한 임신 37주 미만 출생아 또는 2.5kg 미만 영유아 해당 시 10일 추가(총 100일). 종료예정일 7일 전까지 증빙서류 제출.",
+          "Q14 휴일·휴무일 출산: 예정 기간 도래 전 출산 시 곧바로 개시. 휴일·휴무일 출산 시 출산일 다음 날부터 개시."
+        ]
+      },
+      {
+        id: "q15-q20",
+        category: "출산전후·유산사산휴가",
+        page: "p.17~22",
+        title: "Q15~Q20. 출산전후휴가 신청절차, 4대보험, 근속 6개월 미만, 기간제 만료, 급여감액·월급계산",
+        keywords: ["Q15", "Q16", "Q17", "Q18", "Q19", "Q20", "출산전후휴가 급여", "4대보험", "180일", "6개월 미만", "기간제", "감액", "220만원", "150만원", "고용24"],
+        summary: "출산전후휴가는 근속 6개월 미만이라도 사용 가능하며, 급여는 휴가 시작 1개월 이후부터 휴가 종료 후 12개월 이내에 고용센터(고용24)에 신청합니다.",
+        bullets: [
+          "Q15 신청 절차: 회사에 휴가 신청(출산 후 45일/다태아 60일 이상 확보) → 회사 확인서 발급·고용24 등록 → 휴가 시작 1개월 이후부터 종료 후 12개월 이내(30일 단위 또는 종료 후 일괄) 고용센터 신청, 14일 이내 지급.",
+          "Q16 4대보험 처리: 고용·산재보험은 14일 이내 '근로자 휴직 등 신고'(2026년 고용보험료율 0.9% 정산 반영). 건강보험은 직전 월별보험료 유지 후 연말·퇴직정산 환급. 국민연금은 직전 유지 또는 '국민연금 납부예외 신고' 선택(노사 협의).",
+          "Q17 근속 6개월 미만: 근속 6개월 미만·계약직·파견직도 휴가 사용 가능. 피보험단위기간 180일 미만 시 최초 60일(다태아 75일) 회사 통상임금 100% 지급 및 고용보험 미적용자 출산급여 150만원(출산일 전 30일 이상 피보험자격 유지 등 요건 충족 시, 출산일로부터 1년 이내 신청) 활용 가능.",
+          "Q18 기간제 계약만료: 계약만료 시 휴가는 종료되나 만료일 기준 피보험단위기간 180일 이상이면 계약만료 다음 날부터 잔여일수만큼 '출산전후휴가 급여 등에 상당하는 금액' 지급.",
+          "Q19 급여 감액: 휴가 기간 중 사업주 지급 '통상임금 해당 금품'과 급여 합계가 시작일 기준 통상임금을 초과하면 초과분만큼 감액(통상임금 외 추가 약정 금품은 감액 대상 아님).",
+          "Q20 회사 지급 월급 계산: 최초 60일(다태아 75일) 유급기간 내 고용보험 급여(30일 상한 220만원) 지원 한도 내 회사 임금지급의무 면제; 우선지원대상기업은 220만원 초과 차액 지급, 대기업은 최초 60일 통상임금 100% 지급 및 마지막 30일(미숙아 40일/다태아 45일) 고용보험 급여 지원."
+        ]
+      },
+      {
+        id: "q21-q25",
+        category: "배우자 출산휴가",
+        page: "p.23~24",
+        title: "Q21~Q25. 배우자 출산휴가 고지·20일·휴일제외·출산전 사용·통합신청 및 분할급여",
+        keywords: ["Q21", "Q22", "Q23", "Q24", "Q25", "배우자 출산휴가", "20일", "120일", "고지", "3회 분할", "18개월", "통합신청", "180일"],
+        summary: "배우자 출산휴가는 20일(출산일로부터 120일 이내, 3회 분할 가능)이며 허용 여부가 아닌 '고지'로 사용하고 소정근로일만 일수에 산입합니다.",
+        bullets: [
+          "Q21 고지 방식: 2025. 2. 23부터 '청구'가 아닌 '고지'로 사용하며 신청기한 제한 없음(당일 신청 가능).",
+          "Q22 휴일 제외: 20일(2025. 2. 23 확대)은 휴일·휴무일을 제외한 근로제공 의무가 있는 날만 산입.",
+          "Q23 출산 전 사용: 출산(예정)일을 포함한 기간이라면 출산 전에도 사용 가능하며, 출산일로부터 120일 이내 20일 사용(3회 분할).",
+          "Q24 육아휴직 통합신청: 자녀 생후 18개월 이내 배우자 출산휴가와 육아휴직 함께 신청 가능(붙여서 쓸 필요 없음).",
+          "Q25 급여 신청: 피보험단위기간 180일 이상 우선지원대상기업 근로자 20일 급여 지원. 분할 사용 시 휴가가 모두 끝난 후 시작 1개월 이후부터 종료 후 12개월 이내에 한꺼번에 신청."
+        ]
+      },
+      {
+        id: "forms-birth",
+        category: "관련서식 안내",
+        page: "p.25~36",
+        title: "출산·유산사산·배우자출산 관련 서식 및 작성 요령 (p.25~36)",
+        keywords: ["유산·사산휴가 신청서", "배우자 출산휴가 신청서", "출산전후휴가 및 육아휴직 신청서", "확인서", "급여등 신청서", "기간제", "111111-1111111"],
+        summary: "유산·사산, 배우자 출산, 출산전후휴가 신청서 및 확인서·급여신청서 작성 시 유의사항입니다.",
+        bullets: [
+          "유산·사산휴가 신청서(p.25): 임신주수(11주 이내 10일 등 주수별 일수)와 유산·사산일 기재, 진단서 첨부.",
+          "배우자 출산휴가 신청서(p.26): 출산(예정)일 및 사용기간(120일 내 20일, 소정근로일 기준, 3회 분할) 기재, 출생증명 서류 첨부.",
+          "출산전후휴가 및 육아휴직 신청서(p.27~28): 출산 후 45일(다태아 60일) 확보, 육아휴직 개시 30일 전 신청(예외 7일 전), 사업주 14일 이내 서면·전자 통지.",
+          "확인서 및 급여신청서(p.29~36): 배우자 출산휴가(난임치료휴가) 확인서, 출산전후(유산·사산) 휴가 확인서, 출산전후휴가 급여등 신청서, 기간제·파견근로자 신청서 등 작성 및 부정수급 유의."
+        ]
+      },
+      {
+        id: "q26-q36",
+        category: "육아휴직",
+        page: "p.37~42",
+        title: "Q26~Q36. 육아휴직 기간·부모함께 6개월 추가·분할·연장·연령기준 및 기간제 계약만료",
+        keywords: ["Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33", "Q34", "Q35", "Q36", "육아휴직", "3개월", "6개월 추가", "3회 분할", "만 8세", "초등 2학년", "기간제"],
+        summary: "육아휴직은 출산전후휴가와 별개이며 자녀 1명당 부모 각 1년(요건 충족 시 6개월 추가 1년 6개월), 3회 분할, 개시일 30일 전 신청(14일 내 미통지 시 허용 간주)이 원칙입니다.",
+        bullets: [
+          "Q26~Q27 기간 및 6개월 추가: 출산전후휴가 별개. 부모 각 1년씩 사용 가능하며, ① 동일 자녀 부모 각 3개월 이상 사용 ② 한부모 ③ 장애아동 부모 해당 시 6개월 추가(각 1년 6개월). ①의 경우 부모 모두 동일 자녀 대상 3개월 이상 사용 요건 충족 필요.",
+          "Q28~Q30 이직·승인·둘째 출산: 이전 직장 사용분과 합산하여 한도 내 사용 가능(3회 분할 소진 시 불가). 14일 이내 미통지 시 허용 간주. 첫째 육아휴직 중 둘째 출산 시 출산 전일 종료 및 둘째 출산전후휴가 개시.",
+          "Q31~Q32 분할 산정 및 이어쓰기: 3회 분할(임신 중 육아휴직은 분할 횟수 제외), 개월 수 기준 산정(미만 일수는 해당 월 일수로 나눈 비율). 첫째 후 둘째 육아휴직 이어쓰기 가능(자녀별 신청·확인서).",
+          "Q33~Q36 연장·연령·잔여기간 활용·기간제: 종료예정일 30일 전(예외 7일 전) 신청 시 1회 연장 가능(개시일 기준 연령 판단). 잔여기간은 만 12세·초등 6학년 이하 요건 시 2배로 육아기 근로시간 단축 활용 가능. 기간제 계약만료 시 휴직 종료 및 자동 연장 아님(휴직 기간은 기간제·파견 2년 산입 제외)."
+        ]
+      },
+      {
+        id: "q37-q44",
+        category: "육아휴직",
+        page: "p.43~46",
+        title: "Q37~Q44. 육아휴직 중 사업자등록·부업·임대소득·사내근로·배우자출산·4대보험·부모함께 혜택",
+        keywords: ["Q37", "Q38", "Q39", "Q40", "Q41", "Q42", "Q43", "Q44", "사업자등록증", "부업", "150만원", "15시간", "임대소득", "4대보험", "납부고지 유예", "부모함께 육아휴직제", "450만원"],
+        summary: "육아휴직 중 주 15시간 이상 근로 또는 월 150만원 이상 소득 발생 시 '취업'으로 보아 급여가 제한될 수 있으며, 휴직 중 본 회사 근로는 휴직 종료 및 부정수급 위험이 있습니다.",
+        bullets: [
+          "Q37~Q39 사업자등록·부업·임대소득: 사업자등록증 보유만으로 자동 제한되지 않고 실제 사업 영위 여부 판단. 주 15시간 이상 근로 또는 자영업·근로 소득 월 150만원 이상 시 급여 미지급(직원·임대사무실 없는 부동산 임대소득은 예외 인정 여지).",
+          "Q40~Q41 본 회사 근로·배우자 출산휴가: 휴직 중 회사 근무 시 근무일 전일로 휴직 종료 및 부정수급 문제 발생 가능. 휴직 기간 중 배우자 출산휴가 사용 불가(조기 복직 후 가능).",
+          "Q42 4대보험: 고용·산재보험 14일 이내 휴직 등 신고 및 보험료 미부과. 건강보험 '납입고지 유예' 신청 시 월별 미부과 후 유예 해지 시 일괄 부과(하한액 산정, 분할납부 가능). 국민연금은 직전 유지 또는 '납부예외 신고' 선택.",
+          "Q43~Q44 부모함께 육아휴직제: 쌍둥이 등 다태아도 두 자녀 각각 생후 18개월 이내 부모 동시·순차 개시 시 적용 가능. 생후 18개월 이내 동시·순차 사용 시 첫 6개월 상한액 상향(1~2개월 250만원, 3개월 300만원, 4개월 350만원, 5개월 400만원, 6개월 450만원)."
+        ]
+      },
+      {
+        id: "q45-q56",
+        category: "육아기 근로시간 단축",
+        page: "p.47~54",
+        title: "Q45~Q56. 육아기 근로시간 단축 수용의무·주별조정·공휴일·연장근로·임신기중복·임금·4대보험·절차",
+        keywords: ["Q45", "Q46", "Q47", "Q48", "Q49", "Q50", "Q51", "Q52", "Q53", "Q54", "Q55", "Q56", "육아기 근로시간 단축", "공휴일", "연장근로", "주 12시간", "휴업", "250만원", "160만원", "2019.10.1"],
+        summary: "육아기 근로시간 단축은 사업 운영 중대 지장 입증 사유가 없으면 신청 시간 수용이 원칙이며, 단축 기간 30일 이상 및 피보험단위기간 180일 이상 시 고용보험 급여가 지원됩니다.",
+        bullets: [
+          "Q45~Q47 단축시간·주별변경·공휴일: 중대 지장 입증 없으면 신청 시간 수용 원칙(위반 시 500만원 이하 과태료). 주마다 단축시간·요일 달리 정할 수 있으며, 공휴일 중복 시 휴일로 처리.",
+          "Q48~Q50 연장근로·임신기 중복·휴업: 근로자 명시적 청구 시 주 12시간 이내 연장근로 가능(통상임금 50% 이상 가산). 임신기 근로시간 단축 추가 허용 가능하나 육아기 단축 의무 종료는 아님. 사업주 귀책 30일 이상 휴업 시 휴업 시작 전일 종료 및 평균임금 70% 이상 휴업수당 지급.",
+          "Q51~Q52 월급 산정·4대보험: 단축 비율에 따른 통상임금·고정시간외수당 비례 산정 및 실비변상·통상임금 외 금품 합산. 100인 이상 사업장은 건강보험 보수월액 변경신청 의무(100명 미만 선택), 국민연금은 소득 20% 이상 감액 시 동의하에 기준소득월액 변경신청 가능.",
+          "Q53~Q56 잔여기간·2019.10.1 이전 사용·급여중복·절차: 잔여 육아휴직 9개월은 2배인 18개월 단축 활용 가능(추가 6개월은 제외). 2025. 2. 23부터 2019. 10. 1 전 1년 사용 이력이 있어도 요건 충족 시 단축 1년 추가 사용 가능. 휴직·단축 관련 회사 지급 금품 합계가 월 통상임금 초과 시 초과분 차감. 개시 30일 전 신청, 시작 1개월 이후부터 1개월 단위 또는 종료 후 12개월 이내 신청."
+        ]
+      },
+      {
+        id: "forms-parental",
+        category: "관련서식 안내",
+        page: "p.55~58",
+        title: "육아휴직·육아기 근로시간 단축 확인서 및 급여 신청서 작성법 (p.55~58)",
+        keywords: ["육아휴직 확인서", "육아기 근로시간 단축 확인서", "육아휴직 급여 신청서", "추가 부여기간", "6개월", "두 번째 육아휴직", "18개월"],
+        summary: "안내서 p.55~58의 육아휴직·육아기 근로시간 단축 확인서 및 급여 신청서 작성 요령입니다.",
+        bullets: [
+          "육아휴직(육아기 근로시간 단축) 확인서(p.55~56): 회사에서 작성·발급(또는 고용24 등록). 대상자녀 정보, 총 기간, 6개월 추가 부여 해당 여부, 단축 전·후 주 소정근로시간, 시작일 기준 통상임금 및 월 소정근로시간(주 40시간 기준 월 209시간), 급여지급 내역 기재.",
+          "육아휴직 급여(육아기 근로시간 단축 급여) 신청서(p.57~58): 급여 신청기간, 6개월 추가 부여 여부, 부모 중 두 번째 육아휴직 및 자녀 생후 18개월 이내 여부, 사업주 지급 금품 및 조기복직·퇴사·취업/소득 사실 정확 기재(허위 기재 시 반환 및 추징 불이익)."
+        ]
+      },
+      {
+        id: "q57-q67",
+        category: "기타·연차·퇴직금·실업급여·지원금",
+        page: "p.59~73",
+        title: "Q57~Q67. 피보험단위기간, 5인 미만 사업장, 연차, 가족돌봄, 퇴직금·DC형, 실업급여, 10시 출근제, 벌칙",
+        keywords: ["Q57", "Q58", "Q59", "Q60", "Q61", "Q62", "Q63", "Q64", "Q65", "Q66", "Q67", "피보험단위기간", "5인 미만", "연차", "가족돌봄휴가", "퇴직금", "DC형", "실업급여", "10시 출근제", "벌칙"],
+        summary: "모성보호·일가정양립 제도의 연차산정, 퇴직금·DC형 퇴직연금 유지, 육아 퇴사 시 실업급여(수급기간 최대 4년 연기 가능), 2026. 1. 1 시행 육아기 10시 출근제 지원금 및 위반 시 벌칙 조항을 정리한 핵심 Q&A입니다.",
+        bullets: [
+          "Q57~Q58 피보험단위기간·5인 미만: 소정근로일·유급휴일 합산(출산전후휴가 종료일 기준 산정, 유급기간 중 소정근로일 포함). 5인 미만 사업장도 출산전후·유산사산·배우자출산·육아휴직·단축·가족돌봄제도 적용 및 해고·불리한 처우 금지(태아검진시간·육아시간은 제외).",
+          "Q59~Q60 연차·가족돌봄휴가: 휴가·휴직 미사용 연차 수당 또는 이월, 단축 기간 중 시간 단위 연차 차감 기준 및 2024. 10. 22 이후 제도 기간 연차 산정 시 출근 간주. 가족돌봄휴가는 학교 행사·휴교·병원진료 등 긴급 돌봄 시 방학 중에도 활용 가능.",
+          "Q61~Q63 퇴직금·DC형 퇴직연금: 가족돌봄휴직·출산전후휴가·육아휴직·단축 기간 등은 평균임금 산정 기간에서 제외되어 퇴직금 감소 방지. DC형 퇴직연금도 부담금 수준 유지(사전 퇴직금 포기 합의는 무효).",
+          "Q64~Q67 지원금·실업급여·10시 출근제·벌칙: 우선지원대상기업 고용안정장려금 및 2026. 1. 1 시행 '육아기 10시 출근제 지원금'(만 12세·초등 6학년 이하 대상 주 30초과~35시간 월 최대 30만원, 주 30시간 이하 월 최대 50만원). 휴가·휴직 미허용 등 요건 충족 시 육아 퇴사 실업급여 가능(수급기간 최대 4년 연기 가능). 법 위반 시 징역·벌금·과태료 처벌 및 노동청·노동위원회 구제 안내."
+        ]
+      },
+      {
+        id: "appendix-info",
+        category: "상담·정책안내",
+        page: "p.69~76",
+        title: "육아로 인한 퇴사 확인서, 정당한 이직사유, 서울시 정책 및 직장맘지원센터 안내",
+        keywords: ["육아로 인한 퇴사 확인서", "정당한 이직 사유", "별표 2", "서울시", "서남권직장맘지원센터", "동부권직장맘지원센터", "02-852-0102", "02-335-0101", "탄생육아 몽땅정보통"],
+        summary: "퇴사 확인서 양식, 고용보험법 시행규칙 별표 2 정당한 이직사유, 서울시 지원 정책 및 서남권·동부권직장맘지원센터 상담 안내입니다.",
+        bullets: [
+          "육아로 인한 퇴사 확인서(p.69~70) 및 별표 2 정당한 이직 사유(p.73): 사업주용·근로자용 확인서 항목과 임신·출산·만 8세 이하·초등 2학년 이하 자녀 육아 등으로 휴가·휴직 미허용 이직 등 정당한 이직 사유 수록.",
+          "서울시 정책 및 직장맘지원센터(p.74~76): 돌봄·주거·일생활양육친화·만남출산 정책 및 서남권(02-852-0102, gworkingmom.net) / 동부권(02-335-0101, workingmom.or.kr) 무료 상담 안내."
+        ]
+      }
+    ];
+
+    const CATEGORIES = [
+      "전체",
+      "임신기 근로자 보호",
+      "출산전후·유산사산휴가",
+      "배우자 출산휴가",
+      "육아휴직",
+      "육아기 근로시간 단축",
+      "기타·연차·퇴직금·실업급여·지원금",
+      "관련서식 안내",
+      "상담·정책안내"
+    ];
+
+    let activeCategory = "전체";
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const categoryBar = document.getElementById("categoryBar");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const resultCount = document.getElementById("resultCount");
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+    }
+
+    function highlightText(text, query) {
+      const trimmed = query.trim();
+      if (!trimmed) return text;
+      const terms = trimmed.split(/\s+/).filter(Boolean).map(escapeRegExp);
+      if (terms.length === 0) return text;
+      const regex = new RegExp(`(${terms.join("|")})`, "gi");
+      return text.replace(regex, "<mark>$1</mark>");
+    }
+
+    function renderCategories() {
+      categoryBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (activeCategory === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategories();
+          renderResults();
+        });
+        categoryBar.appendChild(btn);
+      });
+    }
+
+    function renderResults() {
+      const q = searchInput.value.trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+      const filtered = HANDBOOK_QA_DATA.filter((item) => {
+        const matchesCategory = activeCategory === "전체" || item.category === activeCategory;
+        if (!matchesCategory) return false;
+        if (terms.length === 0) return true;
+
+        const haystack = [
+          item.title,
+          item.category,
+          item.page,
+          item.summary,
+          ...(item.bullets || []),
+          ...(item.keywords || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return terms.every((t) => haystack.includes(t));
+      });
+
+      resultCount.textContent = `검색 결과: ${filtered.length}개 항목`;
+
+      if (filtered.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="empty-state">
+            <p><strong>일치하는 안내 항목이 없습니다.</strong></p>
+            <p style="margin-top:6px;">다른 검색어를 입력하거나 카테고리를 '전체'로 변경해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = filtered
+        .map((item) => {
+          const bulletsHtml = item.bullets && item.bullets.length
+            ? `<ul>${item.bullets.map((b) => `<li>${highlightText(b, searchInput.value)}</li>`).join("")}</ul>`
+            : "";
+
+          return `
+            <article class="card">
+              <div class="card-top">
+                <span class="badge">${highlightText(item.category, searchInput.value)}</span>
+                <span class="page-tag">${highlightText(item.page, searchInput.value)}</span>
+              </div>
+              <h2>${highlightText(item.title, searchInput.value)}</h2>
+              <div class="card-body">
+                <p>${highlightText(item.summary, searchInput.value)}</p>
+                ${bulletsHtml}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    searchInput.addEventListener("input", renderResults);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      activeCategory = "전체";
+      renderCategories();
+      renderResults();
+      searchInput.focus();
+    });
+
+    renderCategories();
+    renderResults();
+  </script>
+</body>
+</html>
