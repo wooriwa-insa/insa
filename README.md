@@ -1,4 +1,4 @@
-[index (1).html](https://github.com/user-attachments/files/35593697/index.1.html)
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
