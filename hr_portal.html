@@ -1,35 +1,141 @@
-<!-- ... existing code ... -->
-      <!-- 우측 페이지 전환 탭 버튼 -->
-      <nav class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl w-full sm:w-auto justify-center" role="tablist">
-        <button
-          id="tab-onboarding"
-          type="button"
-          onclick="switchTab('index.html', this)"
-          class="tab-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all cursor-pointer"
-        >
-          🎉 신규입사자 온보딩
-        </button>
-        <button
-          id="tab-parents"
-          type="button"
-          onclick="switchTab('code_artifact.html', this)"
-          class="tab-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
-        >
-          👶 임신·출산·육아기 노동법
-        </button>
-      </nav>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리와인사 통합 HR 안내 포털</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f8fafc;
+      overflow: hidden;
+    }
+    /* 화면 전체를 꽉 채우는 풀스크린 레이아웃 */
+    .portal-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+    .portal-main {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      position: relative;
+      background: #ffffff;
+    }
+    #contentFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
 
-    </div>
-  </header>
+  <div class="portal-wrapper">
+    <!-- 상단 풀와이드 네비게이션 헤더 -->
+    <header class="bg-white border-b border-slate-200 shadow-sm shrink-0 z-50">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+        
+        <!-- 좌측 브랜드 영역 -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+            HR
+          </div>
+          <div>
+            <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight tracking-tight">
+              우리와인사 통합 안내 포털
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              구성원을 위한 온보딩 및 임신·출산·육아기 노동법 가이드
+            </p>
+          </div>
+        </div>
 
-  <!-- 선택된 탭의 페이지가 표시되는 메인 영역 -->
-  <main>
-    <iframe
-      id="contentFrame"
-      src="index.html"
-      title="우리와인사 안내 본문"
-    ></iframe>
-  </main>
+        <!-- 우측 페이지 전환 탭 & 새 창 열기 버튼 -->
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <nav class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl flex-1 sm:flex-initial" role="tablist">
+            <button
+              id="tab-onboarding"
+              type="button"
+              onclick="switchTab('./index.html', this)"
+              class="tab-btn flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all cursor-pointer whitespace-nowrap"
+            >
+              🎉 신규입사자 온보딩
+            </button>
+            <button
+              id="tab-parents"
+              type="button"
+              onclick="switchTab('./code_artifact.html', this)"
+              class="tab-btn flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer whitespace-nowrap"
+            >
+              👶 임신·출산·육아기 노동법
+            </button>
+          </nav>
+
+          <!-- 현재 페이지를 별도 전체 탭으로 여는 보조 버튼 -->
+          <a
+            id="externalLinkBtn"
+            href="./index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="현재 탭 새 창에서 크게 보기"
+            class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-indigo-600 text-xs font-semibold transition flex items-center gap-1 shrink-0"
+          >
+            <span>새 창</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 선택된 하위 HTML 페이지가 화면 꽉 차게 표시되는 영역 -->
+    <main class="portal-main">
+      <iframe
+        id="contentFrame"
+        src="./index.html"
+        title="우리와인사 통합 안내 본문"
+      ></iframe>
+    </main>
+  </div>
 
   <script>
-<!-- ... existing code ... -->
+    // 탭 전환 및 현재 페이지 URL 해시 동기화
+    function switchTab(pageUrl, clickedBtn) {
+      const frame = document.getElementById('contentFrame');
+      const extBtn = document.getElementById('externalLinkBtn');
+
+      if (frame.getAttribute('src') !== pageUrl) {
+        frame.setAttribute('src', pageUrl);
+      }
+      if (extBtn) {
+        extBtn.setAttribute('href', pageUrl);
+      }
+
+      // 탭 버튼 활성화 스타일 갱신
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm', 'font-bold');
+        btn.classList.add('text-slate-600', 'font-semibold');
+      });
+
+      clickedBtn.classList.remove('text-slate-600', 'font-semibold');
+      clickedBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm', 'font-bold');
+    }
+  </script>
+</body>
+</html>
