@@ -4,137 +4,97 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>우리와인사 통합 HR 안내 포털</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: #f8fafc;
-      overflow: hidden;
-    }
-    /* 화면 전체를 꽉 채우는 풀스크린 레이아웃 */
-    .portal-wrapper {
-      display: flex;
-      flex-direction: column;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-    }
-    .portal-main {
-      flex: 1;
-      width: 100%;
-      min-height: 0;
-      position: relative;
-      background: #ffffff;
-    }
-    #contentFrame {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-  </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body style="margin:0; padding:0; width:100vw; height:100vh; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; background:#f8fafc; display:flex; flex-direction:column;">
 
-  <div class="portal-wrapper">
-    <!-- 상단 풀와이드 네비게이션 헤더 -->
-    <header class="bg-white border-b border-slate-200 shadow-sm shrink-0 z-50">
-      <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-        
-        <!-- 좌측 브랜드 영역 -->
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
-            HR
+  <!-- 상단 풀와이드 네비게이션 바 -->
+  <header style="width:100%; background:#ffffff; border-bottom:1px solid #e2e8f0; box-shadow:0 1px 3px rgba(0,0,0,0.06); z-index:50; flex-shrink:0;">
+    <div style="max-width:1280px; margin:0 auto; padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      
+      <!-- 좌측 타이틀 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:36px; height:36px; border-radius:10px; background:#4f46e5; color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px;">
+          HR
+        </div>
+        <div>
+          <div style="font-weight:700; color:#0f172a; font-size:16px; line-height:1.2;">
+            우리와인사 통합 안내 포털
           </div>
-          <div>
-            <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight tracking-tight">
-              우리와인사 통합 안내 포털
-            </h1>
-            <p class="text-xs text-slate-500 hidden sm:block">
-              구성원을 위한 온보딩 및 임신·출산·육아기 노동법 가이드
-            </p>
+          <div style="font-size:12px; color:#64748b; margin-top:2px;">
+            신규입사자 온보딩 및 임신·출산·육아기 노동법 가이드
           </div>
         </div>
-
-        <!-- 우측 페이지 전환 탭 & 새 창 열기 버튼 -->
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <nav class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl flex-1 sm:flex-initial" role="tablist">
-            <button
-              id="tab-onboarding"
-              type="button"
-              onclick="switchTab('./index.html', this)"
-              class="tab-btn flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all cursor-pointer whitespace-nowrap"
-            >
-              🎉 신규입사자 온보딩
-            </button>
-            <button
-              id="tab-parents"
-              type="button"
-              onclick="switchTab('./code_artifact.html', this)"
-              class="tab-btn flex-1 sm:flex-initial px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer whitespace-nowrap"
-            >
-              👶 임신·출산·육아기 노동법
-            </button>
-          </nav>
-
-          <!-- 현재 페이지를 별도 전체 탭으로 여는 보조 버튼 -->
-          <a
-            id="externalLinkBtn"
-            href="./index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="현재 탭 새 창에서 크게 보기"
-            class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-indigo-600 text-xs font-semibold transition flex items-center gap-1 shrink-0"
-          >
-            <span>새 창</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        </div>
-
       </div>
-    </header>
 
-    <!-- 선택된 하위 HTML 페이지가 화면 꽉 차게 표시되는 영역 -->
-    <main class="portal-main">
-      <iframe
-        id="contentFrame"
-        src="./index.html"
-        title="우리와인사 통합 안내 본문"
-      ></iframe>
-    </main>
-  </div>
+      <!-- 우측 탭 버튼 영역 -->
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <nav style="display:flex; align-items:center; gap:6px; background:#f1f5f9; padding:5px; border-radius:12px;">
+          <button
+            id="btn-onboarding"
+            type="button"
+            onclick="openPage('https://wooriwa-insa.github.io/insa/index.html', 'btn-onboarding')"
+            style="padding:8px 16px; border-radius:8px; border:none; font-size:14px; font-weight:700; background:#ffffff; color:#4f46e5; box-shadow:0 1px 2px rgba(0,0,0,0.08); cursor:pointer;"
+          >
+            🎉 신규입사자 온보딩
+          </button>
+          <button
+            id="btn-parents"
+            type="button"
+            onclick="openPage('https://wooriwa-insa.github.io/insa/code_artifact.html', 'btn-parents')"
+            style="padding:8px 16px; border-radius:8px; border:none; font-size:14px; font-weight:600; background:transparent; color:#475569; cursor:pointer;"
+          >
+            👶 임신·출산·육아기 노동법
+          </button>
+        </nav>
+
+        <a
+          id="newTabLink"
+          href="https://wooriwa-insa.github.io/insa/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="padding:8px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; font-size:13px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"
+        >
+          새 창 열기 ↗
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 (남은 화면 100% 전체 확장) -->
+  <main style="flex:1; width:100%; height:100%; position:relative; overflow:hidden; background:#ffffff;">
+    <iframe
+      id="mainFrame"
+      src="https://wooriwa-insa.github.io/insa/index.html"
+      title="우리와인사 통합 안내 페이지"
+      style="width:100%; height:100%; border:none; display:block;"
+    ></iframe>
+  </main>
 
   <script>
-    // 탭 전환 및 현재 페이지 URL 해시 동기화
-    function switchTab(pageUrl, clickedBtn) {
-      const frame = document.getElementById('contentFrame');
-      const extBtn = document.getElementById('externalLinkBtn');
+    function openPage(url, activeBtnId) {
+      var frame = document.getElementById('mainFrame');
+      var link = document.getElementById('newTabLink');
+      var btn1 = document.getElementById('btn-onboarding');
+      var btn2 = document.getElementById('btn-parents');
 
-      if (frame.getAttribute('src') !== pageUrl) {
-        frame.setAttribute('src', pageUrl);
-      }
-      if (extBtn) {
-        extBtn.setAttribute('href', pageUrl);
-      }
+      frame.src = url;
+      link.href = url;
 
-      // 탭 버튼 활성화 스타일 갱신
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm', 'font-bold');
-        btn.classList.add('text-slate-600', 'font-semibold');
+      // 버튼 스타일 초기화
+      [btn1, btn2].forEach(function(btn) {
+        btn.style.background = 'transparent';
+        btn.style.color = '#475569';
+        btn.style.fontWeight = '600';
+        btn.style.boxShadow = 'none';
       });
 
-      clickedBtn.classList.remove('text-slate-600', 'font-semibold');
-      clickedBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm', 'font-bold');
+      // 선택된 탭 강조
+      var activeBtn = document.getElementById(activeBtnId);
+      activeBtn.style.background = '#ffffff';
+      activeBtn.style.color = '#4f46e5';
+      activeBtn.style.fontWeight = '700';
+      activeBtn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.08)';
     }
   </script>
 </body>
