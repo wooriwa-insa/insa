@@ -1,0 +1,35 @@
+<!-- ... existing code ... -->
+      <!-- 우측 페이지 전환 탭 버튼 -->
+      <nav class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl w-full sm:w-auto justify-center" role="tablist">
+        <button
+          id="tab-onboarding"
+          type="button"
+          onclick="switchTab('index.html', this)"
+          class="tab-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow-sm transition-all cursor-pointer"
+        >
+          🎉 신규입사자 온보딩
+        </button>
+        <button
+          id="tab-parents"
+          type="button"
+          onclick="switchTab('code_artifact.html', this)"
+          class="tab-btn flex-1 sm:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+        >
+          👶 임신·출산·육아기 노동법
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- 선택된 탭의 페이지가 표시되는 메인 영역 -->
+  <main>
+    <iframe
+      id="contentFrame"
+      src="index.html"
+      title="우리와인사 안내 본문"
+    ></iframe>
+  </main>
+
+  <script>
+<!-- ... existing code ... -->
