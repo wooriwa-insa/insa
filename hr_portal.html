@@ -212,14 +212,14 @@
       </p>
     </section>
   </main>
-
-  <!-- 3-B. 하위 페이지가 100% 전체 화면으로 열리는 iframe 영역 -->
-  <section id="subPageView" style="display:none; flex:1; width:100%; height:calc(100vh - 115px); background:#ffffff;">
+  <!-- 3-B. 하위 페이지가 짤림 없이 전체 높이로 열리는 iframe 영역 -->
+  <section id="subPageView" style="display:none; flex:1; width:100%; min-height:85vh; background:#ffffff;">
     <iframe
       id="mainFrame"
       src=""
+      onload="resizeIframe(this)"
       title="우리와인사 상세 안내 페이지"
-      style="width:100%; height:100%; border:none; display:block;"
+      style="width:100%; min-height:85vh; height:1200px; border:none; display:block;"
     ></iframe>
   </section>
 
@@ -257,13 +257,34 @@
 
     function openSubPage(url, tabId) {
       var frame = document.getElementById('mainFrame');
+      frame.style.height = '1200px';
       if (frame.src !== url) {
         frame.src = url;
+      } else {
+        resizeIframe(frame);
       }
       document.getElementById('homeView').style.display = 'none';
       document.getElementById('subPageView').style.display = 'block';
       document.getElementById('newTabLink').href = url;
       setActiveTab(tabId);
+    }
+
+    // 하위 페이지 본문 길이에 맞춰 iframe 높이를 자동으로 늘려 짤림 방지
+    function resizeIframe(frame) {
+      try {
+        var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+        if (doc && doc.body) {
+          var contentHeight = Math.max(
+            doc.body.scrollHeight,
+            doc.documentElement ? doc.documentElement.scrollHeight : 0,
+            900
+          );
+          frame.style.height = (contentHeight + 40) + 'px';
+        }
+      } catch (e) {
+        // 동일 도메인이라 대부분 정상 측정되며, 만일의 경우 넉넉한 기본 높이 유지
+        frame.style.height = '1600px';
+      }
     }
 
     var toastTimer;
